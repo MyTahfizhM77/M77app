@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>My Tahfizh M77</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="My Tahfizh M77" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .app-shell {
+        position: fixed;
+        inset: 0;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #ffffff;
+      }
+      .splash {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background: #FFFFFF;
+        color: #0F172A;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.25s ease;
+      }
+      .splash.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .splash img {
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
+      }
+      .splash h1 {
+        margin: 18px 0 4px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .splash p {
+        margin: 0;
+        font-size: 13px;
+        opacity: 0.65;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash" class="splash">
+      <img src="./apple-touch-icon.png" alt="My Tahfizh M77" />
+      <h1>My Tahfizh M77</h1>
+      <p>Memuat aplikasi...</p>
+    </div>
+
+    <div class="app-shell">
+      <iframe
+        id="appFrame"
+        src="https://script.google.com/macros/s/AKfycbzLUVs-MHk7nIBm7QiVIVmWJZZuKttKZpChFoMhW74jHLM0XABx8mGmY2g5kZ3Se3YO/exec"
+        title="My Tahfizh M77"
+        allow="camera; microphone; geolocation"
+      ></iframe>
+    </div>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      }
+      var splash = document.getElementById('splash');
+      var frame = document.getElementById('appFrame');
+      function hideSplash() {
+        if (splash && !splash.classList.contains('hidden')) {
+          splash.classList.add('hidden');
+        }
+      }
+      if (frame) {
+        frame.addEventListener('load', hideSplash);
+      }
+      setTimeout(hideSplash, 3200);
+    </script>
+  </body>
+</html>
